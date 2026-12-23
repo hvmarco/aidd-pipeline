@@ -10,6 +10,27 @@ Given a **protein target** (sequence or PDB, wild-type or mutant) and a **list o
 
 The headline output of a run is `shortlist.sdf` + `shortlist.csv` for a target — ranked candidates, with per-compound docking poses, interaction fingerprints, ADMET flags, and confidence from a two-method consensus. The pipeline also supports **drug-resistance / mutation-effect studies** by running against wild-type and mutant variants side-by-side.
 
+## Scope
+
+**The clinical question.** This pipeline interprets *clinically observed human genetic variants* — inherited pharmacogenomic variants and somatic tumour variants — to predict how they change drug binding or drug metabolism. It exists to answer chart-review and dose-selection questions in silico, before anyone orders a laboratory assay:
+
+- Does this patient's *DPYD* variant explain their 5-fluorouracil toxicity?
+- Does this tumour's *KRAS* G12C substitution reshape the pocket sotorasib binds?
+- Should this *UGT1A1* genotype change an irinotecan dose?
+
+**What goes in.** Every target is a **human protein**: drug-metabolising enzymes (DPYD, NAT2, CYP2D6, UGT1A1) and cancer-associated proteins (KRAS, ESR1, BRCA1, ERK2/MAPK1). Every variant analysed is one **already catalogued in population and clinical databases** — gnomAD is queried directly; CPIC guidelines, PharmGKB, and FDA drug labels supply the clinical ground truth the predictions are scored against. Every compound is either an approved drug or a documented substrate (5-fluorouracil, irinotecan, tamoxifen, sotorasib, isoniazid, olaparib) or a member of a published screening library.
+
+**What comes out.** A ranked shortlist of compounds, or a per-variant mechanism report. These are **hypotheses for a clinician or a wet-lab scientist to test** — every number in this repository is a prediction awaiting experimental confirmation, and each notebook says so at the stage that produces it.
+
+### What this pipeline is not for
+
+Stated explicitly, because the underlying tools (structure prediction, stability prediction, binding prediction) are general-purpose and this repository uses only a narrow slice of them:
+
+- **No protein design or engineering.** The pipeline *reads* naturally occurring variants. It does not propose new sequences, optimise a protein toward a function, or search for substitutions that would produce a desired effect. Mutations are introduced into a structure only to model a variant that already exists in a patient population.
+- **No pathogens and no toxins.** The target list is human-proteome-only by construction. Nothing here touches transmissibility, host range, immune escape, or virulence.
+- **No wet-lab procedures.** Outputs are rankings, scores, and reports. The repository contains no synthesis routes, no protocols, and no reagent sourcing.
+- **No experimental claims.** Predicted affinities and stability changes are not measured values. The honest limits of each method are documented per stage, and `_planning/MECHANISM_OF_ACTION_SCOPE.md` carries a dedicated section on what the pipeline does and does not predict.
+
 ## What the pipeline does, step by step
 
 A plain-language tour of each stage. The technical [stack table](#stack-at-a-glance) is below; this section answers *what each step is for*. Each step lives in a numbered notebook under [`notebooks/`](notebooks/).

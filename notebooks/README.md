@@ -2,6 +2,8 @@
 
 The user-facing entry points for the aidd-pipeline. Each numbered notebook covers **one pipeline stage** and is independently runnable, given the previous stage's cached outputs on disk under `data/derived/<target>/<stage>/`.
 
+**Scope.** These notebooks interpret clinically observed human genetic variants — pharmacogenomic and somatic — to predict effects on drug binding and drug metabolism. Targets are human proteins; variants come from clinical and population catalogues; compounds are approved drugs, documented substrates, or published screening libraries. Outputs are predictions for wet-lab follow-up, not measured values. The pipeline does not design proteins and is not applied to non-human targets. Full statement in [`../README.md`](../README.md) § *Scope*.
+
 ## Two files per notebook — read this first
 
 Every notebook in this folder has **two paired files**:

@@ -6,6 +6,19 @@ End-to-end in-silico screening pipeline (sequence/PDB + SMILES → folded struct
 
 The user is Natallia, a medical doctor in oncology / cancer genetics; not a software engineer or ML researcher. Favour clarity over cleverness, name things from a chemist's perspective ("ligand", "pose", "binding site"), and link to the relevant course notebook in `_archive/` when adapting code from it.
 
+### Domain scope (read before touching variant or mutation code)
+
+This is **clinical variant interpretation for human pharmacogenomics and oncology**, not protein engineering. The pipeline predicts how a *clinically observed* human variant changes drug binding or drug metabolism, so a clinician can form a dose or resistance hypothesis before ordering an assay.
+
+Concretely, and these boundaries are load-bearing:
+
+- **Targets are human proteins only** — drug-metabolising enzymes (DPYD, NAT2, CYP2D6, UGT1A1) and cancer-associated proteins (KRAS, ESR1, BRCA1, ERK2/MAPK1). No pathogen, viral, or toxin targets.
+- **Variants come from clinical and population catalogues** (gnomAD, CPIC, PharmGKB, FDA labels), never from a search for substitutions with a desired effect. `PDBFixer.applyMutations` and friends exist to *model a variant a patient already carries*, not to design one.
+- **Compounds are approved drugs, documented substrates, or published screening libraries.**
+- **Outputs are predictions, labelled as such.** No wet-lab protocols, no synthesis routes. When writing notebook markdown, state the limits of the method honestly — see `_planning/MECHANISM_OF_ACTION_SCOPE.md` § *Honesty: what the pipeline does and does NOT predict*.
+
+If a request would push the work outside these boundaries — designing novel sequences, optimising a protein toward a function, or applying the stack to a non-human target — surface that in chat before writing code. The full statement for external readers is in `README.md` § *Scope*.
+
 ## Stack & platform rules
 
 - **Cross-platform is non-negotiable.** Every entry-point notebook must run on Colab, Windows, and macOS without code changes. No Linux-only binaries on the hot path (the bundled `_archive/.../PLANTS` binary is excluded for this reason).

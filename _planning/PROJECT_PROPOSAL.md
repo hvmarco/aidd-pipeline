@@ -27,7 +27,9 @@ See [CONSULTANT_REVIEW.md](CONSULTANT_REVIEW.md) for the architectural reasoning
 
 ## 1. Goal (in one sentence)
 
-Stand up a reproducible, cross-platform Jupyter pipeline that, given a target protein (sequence or PDB, **wild-type or mutant**) and a list of candidate ligands (SMILES), produces folded structures, docked poses, interaction fingerprints, ML-scored rankings, and a shortlist of promising candidates for wet-lab follow-up — including the ability to compare WT vs mutant runs side-by-side for drug-resistance / mechanism-of-resistance studies.
+Stand up a reproducible, cross-platform Jupyter pipeline that, given a **human** target protein (sequence or PDB, **wild-type or a clinically observed variant**) and a list of candidate ligands (SMILES), produces folded structures, docked poses, interaction fingerprints, ML-scored rankings, and a shortlist of promising candidates for wet-lab follow-up — including the ability to compare wild-type vs variant runs side-by-side for drug-resistance / pharmacogenomic studies.
+
+**Scope boundary.** The variants analysed are ones patients already carry, drawn from clinical and population catalogues (gnomAD, CPIC, PharmGKB, FDA labels). The pipeline interprets them; it does not design sequences, optimise proteins toward a function, or search for substitutions with a desired effect, and it is applied to human proteins only. Outputs are predictions for wet-lab or clinical follow-up, never measured values or laboratory procedures. The statement written for external readers (reviewers, funders, collaborators forking the repo) is in [`../README.md`](../README.md) § *Scope*; the rule for Claude sessions is in [`../CLAUDE.md`](../CLAUDE.md) § *Domain scope*.
 
 ## 2. Design principles
 
@@ -295,9 +297,9 @@ The parser helper landed at step-17 commit 1/N (`src/aidd/folding.py`, the `fold
 
 ### What the pipeline is *for*, in one sentence
 
-Predict how amino-acid variants in or near the active sites of cancer-relevant enzymes change drug binding, substrate metabolism, or protein function — for the common solid tumours (**colorectal, lung, breast, ovarian, GI, GU**) where amino-acid substitutions in active sites drive both **oncogenesis** and **drug response**.
+Predict how **clinically observed** amino-acid variants in or near the active sites of cancer-relevant human enzymes change drug binding, substrate metabolism, or protein function — for the common solid tumours (**colorectal, lung, breast, ovarian, GI, GU**) where amino-acid substitutions in active sites drive both **oncogenesis** and **drug response**.
 
-This is the project owner's actual research domain. The pipeline is *not* "yet another generic SBVS pipeline"; it is shaped to answer the specific class of clinical question her work asks.
+This is the project owner's actual research domain. The pipeline is *not* "yet another generic SBVS pipeline"; it is shaped to answer the specific class of clinical question her work asks: *this patient carries this variant — what does it mean for this drug?* Every variant in the headline demo set below is one with established clinical significance and, in most cases, a CPIC guideline or FDA label behind it. The pipeline reads those variants; it does not propose new ones. See §1 for the full scope boundary.
 
 ### How this shapes the existing notebooks
 
