@@ -1,0 +1,15 @@
+{
+  "sequence_sha256": "b204051c6e8ccef59a8c97df9b86d0e9aec77cd7a29b1e72e39cc17a6e625871",
+  "smiles_sha256": "f1991a395de753b41d00121d1a91975f244bec34f8023db474341b73ffad6eaa",
+  "compound_id": "5-fluorouracil",
+  "boltz_version": "2.2.1",
+  "use_msa_server": true,
+  "msa_path": null,
+  "affinity": 1.6997554302215576,
+  "affinity_probability": 0.4148239493370056,
+  "confidence": 0.894273579120636,
+  "iptm": 0.696903645992279,
+  "ligand_iptm": 0.696903645992279,
+  "complex_plddt": 0.9436160326004028,
+  "timestamp": "2026-05-18T19:44:37+00:00"
+}

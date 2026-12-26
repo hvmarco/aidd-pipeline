@@ -1,0 +1,28 @@
+compound_id,error_class,error_summary,boltz_log_tail,timestamp
+3715902,boltz_input_invalid,Boltz silently skipped the input (status 0). Failed to process /content/drive/MyDrive/aidd-pipeline/data/derived/erk2/boltz/per_compound/3715902/boltz_in_0kk59dyd/3715902.yaml. Skipping. Error: Can't kekulize mol.  Unkekulized atoms: 2 5 6. Full log at /content/drive/MyDrive/aidd-pipeline/data/derived/erk2/boltz/per_compound/3715902/boltz.log.,"MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+
+  0%|          | 0/1 [00:00<?, ?it/s]Traceback (most recent call last):
+  File ""/usr/local/lib/python3.12/dist-packages/boltz/main.py"", line 551, in process_input
+    target = parse_yaml(path, ccd, mol_dir, boltz2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packages/boltz/data/parse/yaml.py"", line 68, in parse_yaml
+    return parse_boltz_schema(name, data, ccd, mol_dir, boltz2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packages/boltz/data/parse/schema.py"", line 1240, in parse_boltz_schema
+    seq = standardize(seq)
+          ^^^^^^^^^^^^^^^^
+  File ""/usr/local/lib/python3.12/dist-packages/boltz/data/parse/schema.py"", line 1853, in standardize
+    mol = LARGEST_FRAGMENT_CHOOSER.choose(mol)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rdkit.Chem.rdchem.KekulizeException: Can't kekulize mol.  Unkekulized atoms: 2 5 6
+
+100%|██████████| 1/1 [00:00<00:00,  5.69it/s]
+100%|██████████| 1/1 [00:00<00:00,  5.68it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+Failed to process /content/drive/MyDrive/aidd-pipeline/data/derived/erk2/boltz/per_compound/3715902/boltz_in_0kk59dyd/3715902.yaml. Skipping. Error: Can't kekulize mol.  Unkekulized atoms: 2 5 6.",2026-05-12T11:44:49+00:00

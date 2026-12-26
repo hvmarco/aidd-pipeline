@@ -2,7 +2,7 @@
 
 ## Project context
 
-End-to-end in-silico screening pipeline (sequence/PDB + SMILES → folded structure → docked poses → ranked shortlist). Notebook-driven (must work in Colab, Windows, Mac), with reusable Python modules under `src/aidd/`. Built by lifting working code from a Leiden/CDD AI-in-Drug-Discovery 2025 course (now under `_archive/`).
+End-to-end in-silico screening pipeline (sequence/PDB + SMILES → folded structure → docked poses → ranked shortlist). Notebook-driven for teaching, script-driven for research (see *Two modes* below); must work in Colab and on macOS, with reusable Python modules under `src/aidd/`. Built by lifting working code from a Leiden/CDD AI-in-Drug-Discovery 2025 course (now under `_archive/`).
 
 The user is Natallia, a medical doctor in oncology / cancer genetics; not a software engineer or ML researcher. Favour clarity over cleverness, name things from a chemist's perspective ("ligand", "pose", "binding site"), and link to the relevant course notebook in `_archive/` when adapting code from it.
 
@@ -21,7 +21,7 @@ If a request would push the work outside these boundaries — designing novel se
 
 ## Stack & platform rules
 
-- **Cross-platform is non-negotiable.** Every entry-point notebook must run on Colab, Windows, and macOS without code changes. No Linux-only binaries on the hot path (the bundled `_archive/.../PLANTS` binary is excluded for this reason).
+- **Cross-platform is non-negotiable.** Every entry-point notebook must run on Colab (Linux) and macOS without code changes. Windows was the original development machine and is no longer tested — keep the code portable, but do not add Windows-specific branches. No Linux-only binaries on the local hot path (the bundled `_archive/.../PLANTS` binary is excluded for this reason).
 - **GPU work runs in Colab.** Folding (ColabFold/AlphaFold) and DiffDock have Colab-first notebooks; CPU paths (Vina) work everywhere as a fallback.
 - **Notebooks stay thin.** User-facing notebooks orchestrate; logic lives in `src/aidd/`. Aim for <30 cells per notebook with most cells being a single function call. Long inline code in a notebook is a smell — extract.
 - **Cells must be re-runnable.** Idempotent: re-running a cell with the same inputs should be a no-op (check for cached output on disk before recomputing). No hidden state across cell boundaries.
@@ -41,6 +41,64 @@ If a request would push the work outside these boundaries — designing novel se
 - Logging > `print` in `src/aidd/` modules; `print` is fine in notebook cells for user-facing output.
 - Don't add backwards-compat shims, feature flags, or defensive error handling for cases that can't happen. Trust internal code; only validate at external boundaries (user-supplied SMILES, file uploads).
 - Don't refactor surrounding code while fixing a bug — make the smallest change that addresses the request.
+
+## If the session keeps switching models
+
+Work on this repository can trip Anthropic's `[bio]` safeguard. The symptom is a banner
+saying the safeguards flagged the message and the session has been switched to another
+model, with `Details: [bio]`. As of 2026-12-26 this fired on **Claude Fable 5.2** and on
+**Claude Opus 5.6**, both falling back to **Claude Opus 5**, which did not fire.
+
+This is a false positive and Anthropic says as much in the banner text ("intentionally
+broad safeguards ... can sometimes flag legitimate biology tasks"). The project is
+clinical variant interpretation on human proteins; the classifier is reacting to the
+technical surface — structure prediction plus ligand binding plus mutation modelling —
+not to anything in the work itself.
+
+If it happens: select `claude-opus-5` and carry on. Do not diagnose it as fast mode, a
+usage limit, or a broken environment — all three were investigated and all three were
+wrong. File the false positive with `/feedback`; the § *Domain scope* section above is
+the explanation worth pasting in. Model availability may differ on an institutional
+licence, so this may simply not arise.
+
+## Two modes: teaching and research
+
+The notebooks serve two different jobs, and the agent should not confuse them.
+
+**Teaching mode** — a person opens a notebook and runs it cell by cell, reading the
+markdown as they go. This is the notebooks' first purpose: students, collaborators,
+reviewers, and anyone learning the method. Here the notebook *is* the product, and the
+pedagogy rules below are binding.
+
+**Research mode** — a real run against real data, to get an answer. Here the notebook is
+the wrong instrument. **The agent should call `src/aidd/` directly, stage by stage, and
+not drive a notebook.** Reasons, in order of weight:
+
+- A notebook run by hand needs a person to click through tens of cells in order and
+  notice when one fails. An agent calling the functions in sequence does not skip a step,
+  does not run cells out of order, and can check each stage's output before the next.
+- Hidden state across cells is a real failure mode; a script has none.
+- A failure halfway through a notebook leaves ambiguous state. A script fails at a named
+  stage with a traceback.
+- Runs become reproducible and loggable rather than a sequence of manual actions.
+
+This is safe because the stage contract is the same for both: every stage reads and writes
+`data/derived/<target>/<stage>/` and short-circuits on cached output. A scripted run and a
+notebook run share one cache and are interchangeable — you can script stages 1-4 and then
+open notebook 06 to look at the result.
+
+**How to do a research run today.** Write a short script in the session scratch directory
+that imports from `src/aidd/` and calls the stages in order, then run it with
+`conda run -n aidd python`. Do **not** edit a notebook to perform a run, and do not
+regenerate a notebook to change what it computes for one experiment.
+
+There is no CLI yet — `src/aidd/` is a library with no `__main__` and the repo has no
+`pyproject.toml`. The intended end state is a real command per stage; the design is in
+[`_planning/LOCAL_FIRST_PLAN.md`](_planning/LOCAL_FIRST_PLAN.md).
+
+**Which stages a given task needs** is in [`RUNBOOK.md`](RUNBOOK.md) — read it before
+planning any run, because most tasks need far fewer stages than the full chain, and two
+of the eleven notebooks are not pipeline stages at all.
 
 ## Notebook workflow (mandatory)
 
@@ -132,14 +190,17 @@ What 99 does *not* do: redefine concepts that the teaching notebooks already cov
 - Single source of truth is `environment.yml` (conda/mamba). A `requirements-colab.txt` exists for the Colab-only path where conda isn't practical — keep the two in sync.
 - Pin loosely (`rdkit>=2024.3`, not `==2024.3.5`) unless we hit a known incompatibility.
 - Don't add a dependency to fix something one stdlib call away.
-- **On Natallia's Windows machine, never call `python` / `py` / `python3` directly from tool-call shells** — they're not on PATH because tool calls don't inherit `conda activate`. Use the full interpreter path `C:\Users\MarcoHernandez\.conda\envs\aidd\python.exe` or `C:\ProgramData\miniconda3\Scripts\conda.exe run -n aidd python ...`. Project env is `aidd`. Full rationale + verification snippets in the `feedback_python_invocation_on_windows.md` memory file.
+- **Never call bare `python` / `python3` from a tool-call shell.** Tool calls do not inherit `conda activate`, so the project env is not on `PATH` and you will either get the system Python or a silent crash on the first native import (`numpy`, `rdkit`). Always go through conda: `conda run -n aidd python script.py`. The project env is `aidd`.
+  - `conda run` is the form that works, because it sets up the env's library paths as well as the interpreter. Calling the env's interpreter by absolute path looks equivalent and is not — on Windows it crashed the interpreter outright on `import numpy`. Prefer `conda run` everywhere.
+  - `conda run` cannot take a multi-line `python -c` string. Write the snippet to a file and run the file.
+  - On macOS the env is typically `~/miniforge3/envs/aidd` or `~/miniconda3/envs/aidd`; find it with `conda env list` rather than assuming. Do not hardcode an interpreter path into any tracked file.
 
 ## Don't do these without asking
 
 - Run docking or folding on the user's machine without confirming — these can take hours and burn battery / GPU credits. Always state expected runtime first.
 - Delete or move anything in `_archive/` — that's the historical record.
 - `git push`, `git rebase`, `git reset --hard`, force push, or `--no-verify`. Always confirm git operations beyond local commits.
-- Install Linux-only binaries or assume `apt`. The user is on Windows; cross-platform paths only.
+- Install Linux-only binaries or assume `apt`. The local machine is macOS (Apple silicon); cross-platform paths only. Linux-only tools belong on Colab, never on the local hot path.
 - Re-run an already-completed expensive stage (e.g. re-dock a full library) "to be safe". Check the cached output first; ask before overwriting.
 
 ## Step-closing approval gates (mandatory)

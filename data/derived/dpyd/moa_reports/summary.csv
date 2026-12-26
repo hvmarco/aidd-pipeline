@@ -1,0 +1,3 @@
+compound,variant,handling,boltz_affinity,boltz_affinity_probability,am_score,am_class,gnomad_af,rasp_ddg,html_report,error,error_detail
+5-fluorouracil,WT,wt,1.6997554302215576,0.4148239493370056,,,,,5-fluorouracil_wt.html,,
+5-fluorouracil,*2A,out_of_scope_splice,,,,,,,5-fluorouracil_2a_priors_only.html,,

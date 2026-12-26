@@ -1,0 +1,1 @@
+compound_id,Active,rescorer_rf_proba_oof,rescorer_xgb_proba_oof,rescorer_rf_proba,rescorer_xgb_proba,gnina_cnn_affinity,gnina_affinity,in_random_test_fold,in_scaffold_test_fold,rank_rescorer,in_top_rescorer

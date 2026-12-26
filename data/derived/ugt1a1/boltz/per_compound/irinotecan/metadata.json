@@ -1,0 +1,15 @@
+{
+  "sequence_sha256": "dd312bcf0e9257500ea519d2ea6cefab16fa71a3bc8e4a23e17c43abf8c6663a",
+  "smiles_sha256": "78d454ed064ab9bc95bfbfa31782a9c1a98c42047f096baf656f05338082678a",
+  "compound_id": "irinotecan",
+  "boltz_version": "2.2.1",
+  "use_msa_server": true,
+  "msa_path": null,
+  "affinity": 0.05905380845069885,
+  "affinity_probability": 0.2637220621109009,
+  "confidence": 0.8335580229759216,
+  "iptm": 0.7370206713676453,
+  "ligand_iptm": 0.7370206713676453,
+  "complex_plddt": 0.857692301273346,
+  "timestamp": "2026-05-18T19:48:06+00:00"
+}

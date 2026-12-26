@@ -1,0 +1,29 @@
+# Scientific data formats must never have their line endings rewritten.
+# This repository tracks computed results, and it was developed on Windows with
+# core.autocrlf=true. Without these rules a checkout rewrites LF to CRLF inside
+# structure and pose files, which changes bytes that parsers, checksums and
+# diffs care about.
+*.pdb    -text
+*.cif    -text
+*.sdf    -text
+*.mol2   -text
+*.smi    -text
+*.a3m    -text
+*.fasta  -text
+*.m8     -text
+
+# Binary results: no conversion, no textual diff.
+*.parquet binary
+*.pkl     binary
+*.gz      binary
+*.npz     binary
+
+# Notebooks are JSON and carry committed outputs on purpose. Keep LF so a
+# checkout on another platform does not rewrite every cell.
+*.ipynb  text eol=lf
+
+# Source and docs: normalise to LF in the repository.
+*.py     text eol=lf
+*.md     text eol=lf
+*.yml    text eol=lf
+*.txt    text eol=lf

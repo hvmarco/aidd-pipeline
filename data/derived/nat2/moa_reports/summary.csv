@@ -1,0 +1,5 @@
+compound,variant,handling,boltz_affinity,boltz_affinity_probability,am_score,am_class,gnomad_af,rasp_ddg,html_report,error,error_detail
+isoniazid,WT,wt,2.1015055179595947,0.33389079570770264,,,,,isoniazid_wt.html,,
+isoniazid,*5,mutate_in_place,2.1973628997802734,0.3510918617248535,0.0865,benign,0.42077056455313755,3.047685161499553,isoniazid_5.html,,
+isoniazid,*6,mutate_in_place,2.0861289501190186,0.343492329120636,0.1004,benign,0.2877840024705843,1.2144820647399746,isoniazid_6.html,,
+isoniazid,*7,mutate_in_place,2.1856319904327393,0.34347012639045715,0.0809,benign,0.03448916914226138,1.2421377841270171,isoniazid_7.html,,

@@ -1,0 +1,15 @@
+{
+  "sequence_sha256": "caf8b07ba0671cbe358efdfc2e0f5312f91d776f358672f1fcfde4975592657f",
+  "smiles_sha256": "6031e7bd3b6976351b269607ac0b36b2661d99fd82c92a91f1000c10f89368cb",
+  "compound_id": "tamoxifen",
+  "boltz_version": "2.2.1",
+  "use_msa_server": true,
+  "msa_path": null,
+  "affinity": 0.6316124200820923,
+  "affinity_probability": 0.4398907423019409,
+  "confidence": 0.9438888430595398,
+  "iptm": 0.9444981217384338,
+  "ligand_iptm": 0.9444981217384338,
+  "complex_plddt": 0.9437364935874939,
+  "timestamp": "2026-05-18T19:51:27+00:00"
+}

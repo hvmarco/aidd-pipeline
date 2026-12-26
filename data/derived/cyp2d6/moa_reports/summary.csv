@@ -1,0 +1,4 @@
+compound,variant,handling,boltz_affinity,boltz_affinity_probability,am_score,am_class,gnomad_af,rasp_ddg,html_report,error,error_detail
+tamoxifen,WT,wt,0.6316124200820923,0.4398907423019409,,,,,tamoxifen_wt.html,,
+tamoxifen,*10,mutate_in_place,0.8594717979431152,0.45771098136901855,0.7572,pathogenic,0.21215728486515645,2.5416159723836373,tamoxifen_10.html,,
+tamoxifen,*4,out_of_scope_splice,,,,,,,tamoxifen_4_priors_only.html,,

@@ -1,0 +1,15 @@
+{
+  "sequence_sha256": "a71021180dc6d8c7fc67d41392b23d04fe86ff9f5c9b54bd36d3c75cdf8f2a38",
+  "smiles_sha256": "a7dbf3c3d897102ddbd37d44ad7387d29a9421dae5c616e35a9a3beb4ffd7c91",
+  "compound_id": "4260369",
+  "boltz_version": "2.2.1",
+  "use_msa_server": false,
+  "msa_path": "/content/drive/MyDrive/aidd-pipeline/data/derived/erk2/fold/msa/erk2.a3m",
+  "affinity": 0.5276208519935608,
+  "affinity_probability": 0.08858373761177063,
+  "confidence": 0.9264512062072754,
+  "iptm": 0.9155880808830261,
+  "ligand_iptm": 0.9155880808830261,
+  "complex_plddt": 0.9291670322418213,
+  "timestamp": "2026-05-13T01:25:20+00:00"
+}

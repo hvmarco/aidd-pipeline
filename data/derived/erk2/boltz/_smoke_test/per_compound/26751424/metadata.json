@@ -1,0 +1,14 @@
+{
+  "sequence_sha256": "a71021180dc6d8c7fc67d41392b23d04fe86ff9f5c9b54bd36d3c75cdf8f2a38",
+  "smiles_sha256": "5babb4f780239fa4ab14ee35e40b930a794104fdc9f0e2e66aac99946daac567",
+  "compound_id": "26751424",
+  "boltz_version": "2.2.1",
+  "use_msa_server": true,
+  "affinity": 1.5916831493377686,
+  "affinity_probability": 0.06694526225328445,
+  "confidence": 0.9257532358169556,
+  "iptm": 0.964101254940033,
+  "ligand_iptm": 0.964101254940033,
+  "complex_plddt": 0.9161661863327026,
+  "timestamp": "2026-05-12T10:54:14+00:00"
+}

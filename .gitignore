@@ -169,22 +169,26 @@ cython_debug/
 Thumbs.db
 *.swp
 
-# Generated data — keep the folder tree (.gitkeep) but never the contents
-data/derived/**
-!data/derived/.gitkeep
-
-# Bulk binary outputs anywhere under data/
-data/**/*.csv.gz
-data/**/*.parquet
+# Generated data — COMMITTED ON PURPOSE, see below.
+#
+# This tree used to be excluded wholesale. It is now tracked, because the
+# repository is the handover channel: the results represent GPU-hours that
+# cannot be reconstructed locally (gnina and Boltz-2 both need CUDA), and a
+# clone with no results cannot reproduce or even inspect the published numbers.
+# Tracked size is ~33 MB across ~2,250 files.
+#
+# What stays excluded is Boltz-2's scratch: each prediction leaves a
+# boltz_in_<hash>/ working directory holding MSA intermediates, tensorboard
+# event files and an out.tar.gz. That is ~189 MB of regenerable temp output and
+# none of it is a result. The parsed results (affinity.csv, complex.cif,
+# confidence.json, metadata.json) are kept.
+data/derived/**/boltz_in_*/
 data/**/*.tgz
 data/**/*.tar.gz
 data/**/*.zip
-data/**/*.sdf
-data/**/poses/
 data/**/cache/
 
-# ColabFold / AlphaFold caches
-**/msas/
+# ColabFold / AlphaFold scratch (the parsed fold outputs are kept)
 **/colabfold_cache/
 
 # Secrets / local config
@@ -193,8 +197,12 @@ data/**/cache/
 *.local
 *.secret
 
-# Claude Code / agent state (memory lives elsewhere; ignore any local stash)
-.claude/
+# Claude Code / agent state. Local state is ignored, but the task skills are
+# tracked on purpose — they are how an agent on a fresh clone knows how to run
+# this pipeline. settings.local.json holds per-machine state and stays out.
+.claude/*
+!.claude/skills/
+.claude/settings.local.json
 
 # Conda env stash if it ends up in-tree
 envs/

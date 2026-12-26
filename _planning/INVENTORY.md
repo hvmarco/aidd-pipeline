@@ -1,6 +1,6 @@
 # Inventory — AIinDD2025 course materials
 
-Snapshot of everything currently in `C:\Users\MarcoHernandez\Projects\AIinDD2025`, grouped by topic and labelled with a reuse recommendation.
+Snapshot of everything in the repository root, grouped by topic and labelled with a reuse recommendation.
 
 Reuse legend:
 - **KEEP** — directly reusable in the new end-to-end pipeline (code, configs, reference structures).

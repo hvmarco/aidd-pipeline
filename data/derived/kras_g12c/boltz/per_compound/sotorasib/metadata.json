@@ -1,0 +1,15 @@
+{
+  "sequence_sha256": "f694bc7316a93c83855baf89abaa0a60f9c741beaeef9463ad4aac3123842470",
+  "smiles_sha256": "bcbc248d7f8e627b6433c39f2a51a53e0b6ac96bcfd3701a9686b01ba91738e8",
+  "compound_id": "sotorasib",
+  "boltz_version": "2.2.1",
+  "use_msa_server": true,
+  "msa_path": null,
+  "affinity": -0.8916299343109131,
+  "affinity_probability": 0.9285479784011841,
+  "confidence": 0.9426530003547668,
+  "iptm": 0.9777393937110901,
+  "ligand_iptm": 0.9777393937110901,
+  "complex_plddt": 0.9338813424110413,
+  "timestamp": "2026-05-18T20:00:02+00:00"
+}

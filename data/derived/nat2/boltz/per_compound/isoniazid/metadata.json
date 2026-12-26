@@ -1,0 +1,15 @@
+{
+  "sequence_sha256": "4b2468e2cda83d20140d02a510fe77b363b0f89f738aeef5d977d2a5f45a1381",
+  "smiles_sha256": "2987b1698913369cf6b27ad2acd77c4d17f9acb99376e17bf012cf82d06af187",
+  "compound_id": "isoniazid",
+  "boltz_version": "2.2.1",
+  "use_msa_server": true,
+  "msa_path": null,
+  "affinity": 2.1015055179595947,
+  "affinity_probability": 0.33389079570770264,
+  "confidence": 0.9545727968215942,
+  "iptm": 0.9283456802368164,
+  "ligand_iptm": 0.9283456802368164,
+  "complex_plddt": 0.9611295461654663,
+  "timestamp": "2026-05-18T20:02:26+00:00"
+}
